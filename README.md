@@ -26,11 +26,13 @@ A lab companion for Qubes OS. Record a case and prove what ran, what was dropped
 
 ## Screenshots
 
-| network | threat intel |
+| processes | network |
 |---|---|
-| ![network](docs/screenshots/net.png) | ![threat intel](docs/screenshots/intel.png) |
-| **files** | **lab** |
-| ![files](docs/screenshots/files.png) | ![lab](docs/screenshots/lab.png) |
+| ![processes](docs/screenshots/processes.png) | ![network](docs/screenshots/net.png) |
+| **files** | **threat intel** |
+| ![files](docs/screenshots/files.png) | ![threat intel](docs/screenshots/intel.png) |
+| **lab** | |
+| ![lab](docs/screenshots/lab.png) | |
 
 <sub>A synthetic demo case: an npm lure, and a disposable opening a fake invoice page that drops a zip. Threat intel results and engine names are made up.</sub>
 
