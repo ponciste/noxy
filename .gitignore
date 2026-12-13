@@ -1,0 +1,17 @@
+# runtime data and updater backups: never in the repository
+data/
+.previous-versions/
+__pycache__/
+*.pyc
+
+# release artefacts live on GitHub Releases
+SHA256SUMS
+noxy-*.zip
+
+# evidence never belongs here
+*.pcap
+*.pcapng
+*.db
+*.db-wal
+*.db-shm
+cases/
