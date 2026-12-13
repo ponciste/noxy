@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.4 (2026-12-13)
+
+- Tests: systemd's `INVOCATION_ID` is cleared for every test. GitHub's runner is a systemd service, so one test thought noxy ran as the user service and failed in CI.
+
+Ops impact: none.
+
 ## 0.20.3 (2026-12-13)
 
 Leaner docs.

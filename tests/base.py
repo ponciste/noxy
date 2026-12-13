@@ -19,6 +19,8 @@ class LabCase(unittest.TestCase):
         # The plain-VM profile unless a test asks for Qubes: the suite gives the same results inside a qube.
         self._profile = os.environ.get("NOXY_PROFILE")
         os.environ["NOXY_PROFILE"] = "plain"
+        # systemd sets INVOCATION_ID for every service, CI runners included; noxy reads it as "I am the user service"
+        self._invocation = os.environ.pop("INVOCATION_ID", None)
         self.tmp = Path(tempfile.mkdtemp(prefix="noxy-test-"))
         self._saved = (util.DATA, util.AUDIT_DIR, util.PCAP_DIR)
         util.DATA = self.tmp / "data"
@@ -37,6 +39,8 @@ class LabCase(unittest.TestCase):
         db.init()
 
     def tearDown(self):
+        if self._invocation is not None:
+            os.environ["INVOCATION_ID"] = self._invocation
         if self._home_env is None:
             os.environ.pop("HOME", None)
         else:
